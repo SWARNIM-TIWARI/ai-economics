@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ScaleIQ — Interactive AI infrastructure cost vs. revenue scaling pattern visualizer and expert advisory tool." />
+  <meta name="author" content="ScaleIQ" />
+  <title>ScaleIQ — AI Scaling Intelligence Platform</title>
+
+  <!-- Security: DOMPurify for XSS prevention on LLM output -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.5/purify.min.js"
+          integrity="sha512-jCFhSRxkKfkMrOBRs3CNMGV4zQxPNIYwN5FFZ0WXHY6WNWaU6HCjBMB1pXvs8WmDToqHaQeKVY8aNr8Q2ong=="
+          crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+  <!-- Fonts: Fredoka One (display) · Nunito (body) · Space Grotesk (mono/code) -->
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- ─────────────────────────────────────────────
+     NAVIGATION
+───────────────────────────────────────────── -->
+<nav id="main-nav" aria-label="Main navigation">
+  <div class="nav-logo" aria-label="ScaleIQ home">
+    <div class="logo-blob" aria-hidden="true">⚡</div>
+    ScaleIQ
+  </div>
+  <ul class="nav-links" role="list">
+    <li><a href="#pattern">Pattern</a></li>
+    <li><a href="#pillars">8 Pillars</a></li>
+    <li><a href="#advisor">AI Advisor</a></li>
+    <li><a href="#architecture">Architecture</a></li>
+  </ul>
+  <div class="nav-badge" aria-label="Free, no API key required">🆓 Free · No Key Needed</div>
+</nav>
+
+<!-- ─────────────────────────────────────────────
+     HERO
+───────────────────────────────────────────── -->
+<section class="hero-section" aria-labelledby="hero-heading">
+  <div class="hero container">
+    <div class="hero-left clay-reveal">
+      <div class="hero-tag">
+        <div class="pulse-dot" aria-hidden="true"></div>
+        AI Economics · Infrastructure Scaling
+      </div>
+      <h1 id="hero-heading">
+        The Pattern That<br>
+        <span class="highlight">Separates</span><br>
+        AI Winners from<br>
+        <span class="highlight2">Losers 🚀</span>
+      </h1>
+      <p class="hero-desc">
+        Infrastructure costs fall 10× every year. Revenue scales super-linearly.
+        The crossover point is where startups become sustainable businesses.
+        ScaleIQ makes this pattern visible — and queryable.
+      </p>
+      <div class="hero-cta-row">
+        <a href="#advisor" class="btn-clay btn-primary">🤖 AI Advisor</a>
+        <a href="#pattern"  class="btn-clay btn-secondary">📊 See the Pattern</a>
+        <a href="#architecture" class="btn-clay btn-mint">🏗 Architecture</a>
+      </div>
+    </div>
+
+    <div class="hero-right" aria-hidden="true">
+      <div class="float-card fc-yellow">
+        <span class="fc-icon">📉</span>
+        <div class="fc-title">Cost Compression</div>
+        <div class="fc-val">10×</div>
+        <div class="fc-sub">per year · AI inference cost</div>
+      </div>
+      <div class="float-card fc-mint">
+        <span class="fc-icon">📈</span>
+        <div class="fc-title">Margin Expansion</div>
+        <div class="fc-val">+40%</div>
+        <div class="fc-sub">gross margin at scale</div>
+      </div>
+      <div class="float-card fc-sky">
+        <span class="fc-icon">⚡</span>
+        <div class="fc-title">Latency Target</div>
+        <div class="fc-val">5ms</div>
+        <div class="fc-sub">P99 consumer AI</div>
+      </div>
+      <div class="float-card fc-purple">
+        <span class="fc-icon">🧠</span>
+        <div class="fc-title">Adoption Inflection</div>
+        <div class="fc-val">18mo</div>
+        <div class="fc-sub">to exponential DAU curve</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────────────────────────────────
+     SECTION 01 — THE PATTERN
+───────────────────────────────────────────── -->
+<section class="pattern-section" id="pattern" aria-labelledby="pattern-heading">
+  <div class="container section-wrap">
+    <div class="section-label">📊 01 — Core Pattern</div>
+    <h2 class="section-title" id="pattern-heading">The AI Scaling Pattern</h2>
+    <p class="section-sub">
+      Infra costs collapse. Revenue scales super-linearly. The crossover between
+      these two curves is the most critical economic event in an AI company's lifecycle.
+    </p>
+
+    <div class="pattern-grid clay-reveal">
+      <!-- SVG Chart: hand-coded, zero-dependency data visualization -->
+      <div class="chart-clay-box">
+        <div class="chart-sticker" aria-hidden="true">📉📈 Cost vs Revenue</div>
+        <svg id="scaling-chart" viewBox="0 0 500 260" role="img"
+             aria-label="Line chart showing AI infrastructure cost falling over 5 years while revenue rises, crossing at year 2">
+          <defs>
+            <linearGradient id="revGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%"   stop-color="#6BCB77" stop-opacity="0.3"/>
+              <stop offset="100%" stop-color="#6BCB77" stop-opacity="0.02"/>
+            </linearGradient>
+            <linearGradient id="costGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%"   stop-color="#FF6B6B" stop-opacity="0.2"/>
+              <stop offset="100%" stop-color="#FF6B6B" stop-opacity="0.02"/>
+            </linearGradient>
+            <filter id="lineBlur">
+              <feGaussianBlur stdDeviation="1.5" result="b"/>
+              <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+
+          <!-- Grid lines -->
+          <line x1="55" y1="20"  x2="55"  y2="230" stroke="#D4C5B0" stroke-width="2"/>
+          <line x1="55" y1="230" x2="490" y2="230" stroke="#D4C5B0" stroke-width="2"/>
+          <line x1="55" y1="80"  x2="490" y2="80"  stroke="#EDE0D0" stroke-width="1" stroke-dasharray="5,5"/>
+          <line x1="55" y1="140" x2="490" y2="140" stroke="#EDE0D0" stroke-width="1" stroke-dasharray="5,5"/>
+          <line x1="55" y1="190" x2="490" y2="190" stroke="#EDE0D0" stroke-width="1" stroke-dasharray="5,5"/>
+          <line x1="165" y1="20" x2="165" y2="230" stroke="#EDE0D0" stroke-width="1" stroke-dasharray="5,5"/>
+          <line x1="275" y1="20" x2="275" y2="230" stroke="#EDE0D0" stroke-width="1" stroke-dasharray="5,5"/>
+          <line x1="385" y1="20" x2="385" y2="230" stroke="#EDE0D0" stroke-width="1" stroke-dasharray="5,5"/>
+
+          <!-- Cost curve area + line (falling, dashed red) -->
+          <path d="M55,55 C100,65 160,95 220,135 C280,168 350,195 490,215 L490,230 L55,230Z" fill="url(#costGrad)"/>
+          <path d="M55,55 C100,65 160,95 220,135 C280,168 350,195 490,215"
+                fill="none" stroke="#FF6B6B" stroke-width="3" stroke-dasharray="8,4"
+                stroke-linecap="round" filter="url(#lineBlur)"/>
+
+          <!-- Revenue curve area + line (rising) -->
+          <path d="M55,215 C100,210 160,195 220,165 C280,125 350,75 490,22 L490,230 L55,230Z" fill="url(#revGrad)"/>
+          <path d="M55,215 C100,210 160,195 220,165 C280,125 350,75 490,22"
+                fill="none" stroke="#6BCB77" stroke-width="3.5"
+                stroke-linecap="round" filter="url(#lineBlur)"/>
+
+          <!-- Crossover annotation -->
+          <line x1="218" y1="20" x2="218" y2="230" stroke="#4D96FF" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <circle cx="218" cy="160" r="8" fill="#FFD93D" stroke="#2D2D2D" stroke-width="3"/>
+          <rect x="128" y="22" width="80" height="22" rx="6" fill="#4D96FF" stroke="#2D2D2D" stroke-width="2"/>
+          <text x="168" y="37" font-family="Nunito,sans-serif" font-size="10" fill="white"
+                font-weight="800" text-anchor="middle">BREAKEVEN ✨</text>
+
+          <!-- Curve labels -->
+          <text x="62" y="52"  font-family="Nunito,sans-serif" font-size="10" fill="#FF6B6B" font-weight="800">INFRA COST</text>
+          <text x="62" y="210" font-family="Nunito,sans-serif" font-size="10" fill="#6BCB77" font-weight="800">REVENUE</text>
+
+          <!-- X-axis labels -->
+          <text x="62"  y="248" font-family="Nunito,sans-serif" font-size="9" fill="#A0A0C0" font-weight="700">Y1</text>
+          <text x="168" y="248" font-family="Nunito,sans-serif" font-size="9" fill="#A0A0C0" font-weight="700">Y2</text>
+          <text x="278" y="248" font-family="Nunito,sans-serif" font-size="9" fill="#A0A0C0" font-weight="700">Y3</text>
+          <text x="388" y="248" font-family="Nunito,sans-serif" font-size="9" fill="#A0A0C0" font-weight="700">Y4</text>
+          <text x="475" y="248" font-family="Nunito,sans-serif" font-size="9" fill="#A0A0C0" font-weight="700">Y5</text>
+
+          <!-- Data points on revenue curve -->
+          <circle cx="165" cy="195" r="5" fill="#6BCB77" stroke="#2D2D2D" stroke-width="2"/>
+          <circle cx="275" cy="125" r="5" fill="#6BCB77" stroke="#2D2D2D" stroke-width="2"/>
+          <circle cx="385" cy="72"  r="5" fill="#6BCB77" stroke="#2D2D2D" stroke-width="2"/>
+        </svg>
+
+        <div class="chart-legend" role="list">
+          <div class="legend-pill" role="listitem">
+            <div class="legend-dot" style="background:#6BCB77;" aria-hidden="true"></div>
+            Revenue (Super-Linear)
+          </div>
+          <div class="legend-pill" role="listitem">
+            <div class="legend-dot" style="background:#FF6B6B;" aria-hidden="true"></div>
+            Infra Cost (Collapsing)
+          </div>
+          <div class="legend-pill" role="listitem">
+            <div class="legend-dot" style="background:#FFD93D;" aria-hidden="true"></div>
+            Crossover Point
+          </div>
+        </div>
+      </div>
+
+      <!-- Key benchmarks -->
+      <div class="metrics-stack" role="list">
+        <div class="metric-clay" role="listitem">
+          <div class="metric-icon" style="background:#FFD4D4;" aria-hidden="true">📉</div>
+          <div>
+            <div class="ml">Infrastructure Economics</div>
+            <div class="mv">10×</div>
+            <div class="ms">Cost-per-token compression every 12–18 months</div>
+          </div>
+        </div>
+        <div class="metric-clay" role="listitem">
+          <div class="metric-icon" style="background:#D4F7DA;" aria-hidden="true">💰</div>
+          <div>
+            <div class="ml">Gross Margin Expansion</div>
+            <div class="mv">40%+</div>
+            <div class="ms">Achievable at enterprise scale as costs compress</div>
+          </div>
+        </div>
+        <div class="metric-clay" role="listitem">
+          <div class="metric-icon" style="background:#D4E8FF;" aria-hidden="true">⚡</div>
+          <div>
+            <div class="ml">Latency Optimisation Target</div>
+            <div class="mv">5ms</div>
+            <div class="ms">P99 ceiling for consumer-grade AI endpoints</div>
+          </div>
+        </div>
+        <div class="metric-clay" role="listitem">
+          <div class="metric-icon" style="background:#EDD5FF;" aria-hidden="true">📈</div>
+          <div>
+            <div class="ml">Adoption Inflection Point</div>
+            <div class="mv">18mo</div>
+            <div class="ms">Median time from launch to exponential DAU growth</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────────────────────────────────
+     SECTION 02 — 8 PILLARS
+───────────────────────────────────────────── -->
+<section class="pillars-bg" id="pillars" aria-labelledby="pillars-heading">
+  <div class="container section-wrap">
+    <div class="section-label">🏛 02 — Domain Pillars</div>
+    <h2 class="section-title" id="pillars-heading">The 8 Pillars</h2>
+    <p class="section-sub">
+      Eight interdependent dimensions that determine whether an AI product scales
+      successfully. Each pillar is a query dimension in the AI Advisor.
+    </p>
+
+    <div class="pillars-grid clay-reveal" role="list">
+      <article class="pillar-clay" role="listitem">
+        <div class="pillar-num" aria-hidden="true">01</div>
+        <div class="pillar-icon-wrap" aria-hidden="true">🛍️</div>
+        <h3 class="pillar-name">Consumer Products</h3>
+        <p class="pillar-desc">B2C AI applications with retention-first design. Habit loops, daily active value, and product-led growth over paid acquisition.</p>
+      </article>
+      <article class="pillar-clay" role="listitem">
+        <div class="pillar-num" aria-hidden="true">02</div>
+        <div class="pillar-icon-wrap" aria-hidden="true">📈</div>
+        <h3 class="pillar-name">Scalability & Business Metrics</h3>
+        <p class="pillar-desc">MAU, DAU/MAU stickiness ratio, CAC, LTV/CAC. Schema design and infrastructure provisioned for 100× before you hit 10×.</p>
+      </article>
+      <article class="pillar-clay" role="listitem">
+        <div class="pillar-num" aria-hidden="true">03</div>
+        <div class="pillar-icon-wrap" aria-hidden="true">👥</div>
+        <h3 class="pillar-name">User Adoption</h3>
+        <p class="pillar-desc">Cold start strategies, network effect flywheels, viral coefficient (K-factor), and time-to-value activation under 60 seconds.</p>
+      </article>
+      <article class="pillar-clay" role="listitem">
+        <div class="pillar-num" aria-hidden="true">04</div>
+        <div class="pillar-icon-wrap" aria-hidden="true">💰</div>
+        <h3 class="pillar-name">Monetisation</h3>
+        <p class="pillar-desc">Freemium conversion funnels, usage-based pricing, per-seat licensing, and outcome-aligned revenue models.</p>
+      </article>
+      <article class="pillar-clay" role="listitem">
+        <div class="pillar-num" aria-hidden="true">05</div>
+        <div class="pillar-icon-wrap" aria-hidden="true">🌍</div>
+        <h3 class="pillar-name">Deployment Scale</h3>
+        <p class="pillar-desc">Multi-region serving, edge inference, blue/green deployments, canary rollouts, and zero-downtime migrations at 10M+ MAU.</p>
+      </article>
+      <article class="pillar-clay" role="listitem">
+        <div class="pillar-num" aria-hidden="true">06</div>
+        <div class="pillar-icon-wrap" aria-hidden="true">⚙️</div>
+        <h3 class="pillar-name">Infrastructure Economics</h3>
+        <p class="pillar-desc">GPU spot vs. reserved pricing, request batching, KV-cache hit optimisation, INT8/INT4 quantisation trade-offs.</p>
+      </article>
+      <article class="pillar-clay" role="listitem">
+        <div class="pillar-num" aria-hidden="true">07</div>
+        <div class="pillar-icon-wrap" aria-hidden="true">⚡</div>
+        <h3 class="pillar-name">Latency Optimisation</h3>
+        <p class="pillar-desc">Token streaming via SSE, speculative decoding, RAG cache layers. Every 100ms of additional latency costs ~1% conversion.</p>
+      </article>
+      <article class="pillar-clay" role="listitem">
+        <div class="pillar-num" aria-hidden="true">08</div>
+        <div class="pillar-icon-wrap" aria-hidden="true">🏢</div>
+        <h3 class="pillar-name">Enterprise Revenue Impact</h3>
+        <p class="pillar-desc">ROI quantification, SOC 2 / GDPR compliance posture, procurement cycle management, champion-led selling, and expansion ARR.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────────────────────────────────
+     SECTION 03 — AI ADVISOR ENGINE
+───────────────────────────────────────────── -->
+<section class="advisor-bg" id="advisor" aria-labelledby="advisor-heading">
+  <div class="container section-wrap">
+    <div class="section-label">🤖 03 — AI Advisor Engine</div>
+    <h2 class="section-title" id="advisor-heading">AI Advisor Engine</h2>
+    <p class="section-sub">
+      Powered by <strong>Pollinations.ai</strong> — fully free, no API key required.
+      Configure your scale context, choose an expert persona, and query across all 8 pillars.
+      Full conversation memory enabled: ask follow-ups naturally.
+    </p>
+
+    <div class="advisor-layout clay-reveal">
+
+      <!-- ── CONTROL PANEL ── -->
+      <aside class="control-panel-clay" aria-label="Advisor configuration">
+        <div class="panel-heading">
+          Configure <span>Context</span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="pillar-select">🎯 Pillar Focus</label>
+          <select class="select-clay" id="pillar-select" aria-describedby="pillar-hint">
+            <option value="all">All 8 Pillars — Full Analysis</option>
+            <option value="consumer">🛍️ Consumer Products</option>
+            <option value="scalability">📈 Scalability / Business Metrics</option>
+            <option value="adoption">👥 User Adoption</option>
+            <option value="monetization">💰 Monetisation</option>
+            <option value="deployment">🌍 Deployment Scale</option>
+            <option value="infrastructure">⚙️ Infrastructure Economics</option>
+            <option value="latency">⚡ Latency Optimisation</option>
+            <option value="enterprise">🏢 Enterprise Revenue Impact</option>
+          </select>
+          <small id="pillar-hint" class="field-hint">Focus the AI's analysis on one domain or all eight.</small>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="role-select">🎭 Expert Lens</label>
+          <select class="select-clay" id="role-select">
+            <option value="architect">🏗️ Software Architect</option>
+            <option value="cto">🚀 Startup CTO</option>
+            <option value="pm">📊 Product Manager</option>
+            <option value="interviewer">🎤 Technical Interviewer</option>
+            <option value="mentor">🌱 Engineer Mentor</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="users-slider">👥 Current User Scale</label>
+          <div class="slider-row">
+            <span class="slider-label-txt">Users</span>
+            <span class="slider-val-badge" id="users-val" aria-live="polite">10K</span>
+          </div>
+          <input type="range" id="users-slider" min="100" max="10000000" step="100"
+                 value="10000" aria-label="Current users" aria-valuemin="100"
+                 aria-valuemax="10000000" aria-valuenow="10000"/>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="margin-slider">💎 Target Gross Margin</label>
+          <div class="slider-row">
+            <span class="slider-label-txt">Margin</span>
+            <span class="slider-val-badge" id="margin-val" aria-live="polite">40%</span>
+          </div>
+          <input type="range" id="margin-slider" min="5" max="90" step="5"
+                 value="40" aria-label="Target gross margin percentage"/>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="latency-slider">⚡ Latency Budget</label>
+          <div class="slider-row">
+            <span class="slider-label-txt">P99 Target</span>
+            <span class="slider-val-badge" id="latency-val" aria-live="polite">200ms</span>
+          </div>
+          <input type="range" id="latency-slider" min="10" max="2000" step="10"
+                 value="200" aria-label="Latency budget in milliseconds"/>
+        </div>
+
+        <button class="analyze-btn-clay" id="analyze-btn"
+                onclick="runAnalysis()" aria-label="Run AI analysis">
+          🚀 Analyse
+        </button>
+        <div class="thinking-clay" id="thinking" role="status" aria-live="polite">
+          <div class="bounce-dots" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          Generating analysis…
+        </div>
+      </aside>
+
+      <!-- ── CONVERSATION PANEL ── -->
+      <div class="output-panel-clay" role="region" aria-label="AI conversation panel">
+        <div class="output-header-clay">
+          <div class="output-header-title">
+            💬 Expert Session
+            <span id="msg-count" class="msg-counter" aria-live="polite">0 messages</span>
+          </div>
+          <div class="status-blob" id="status-blob" aria-hidden="true"></div>
+        </div>
+
+        <div class="conv-history" id="conv-history" role="log" aria-live="polite" aria-label="Conversation history">
+          <div class="empty-state" id="empty-state">
+            <div class="es-emoji" aria-hidden="true">🤖</div>
+            <p>Configure the context panel and press <strong>Analyse</strong>.<br/>
+            Full conversation memory is active — follow-ups work naturally.</p>
+          </div>
+        </div>
+
+        <div class="conv-input-area">
+          <label for="conv-input" class="sr-only">Follow-up question</label>
+          <input type="text" class="conv-input" id="conv-input"
+                 placeholder="Ask a follow-up… (Enter to send)"
+                 aria-label="Follow-up question input"/>
+          <button class="conv-send-btn" id="send-btn"
+                  onclick="sendFollowUp()" aria-label="Send follow-up">Send</button>
+          <button class="conv-clear-btn" onclick="clearConversation()"
+                  aria-label="Clear conversation history" title="Clear conversation">🗑</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────────────────────────────────
+     SECTION 04 — ARCHITECTURE
+───────────────────────────────────────────── -->
+<section class="architecture-section" id="architecture" aria-labelledby="arch-heading">
+  <div class="container section-wrap">
+    <div class="section-label">🏗 04 — Technical Architecture</div>
+    <h2 class="section-title" id="arch-heading">How ScaleIQ Works</h2>
+    <p class="section-sub">
+      A zero-backend, single-file architecture. Every engineering decision was deliberate.
+      Here's what runs, and why.
+    </p>
+
+    <div class="arch-grid clay-reveal">
+
+      <div class="arch-card">
+        <div class="arch-card-icon" style="background:#FFD4D4;">🖼️</div>
+        <h3>Frontend</h3>
+        <p>Vanilla HTML5 + CSS3 + ES2020 JavaScript. No build step, no bundler, no framework. Opens directly in any browser. This is intentional — it proves the minimal viable architecture for a client-side AI tool.</p>
+        <div class="arch-tags">
+          <span class="arch-tag">HTML5</span>
+          <span class="arch-tag">CSS Custom Properties</span>
+          <span class="arch-tag">Vanilla JS</span>
+          <span class="arch-tag">async/await</span>
+        </div>
+      </div>
+
+      <div class="arch-card">
+        <div class="arch-card-icon" style="background:#D4E8FF;">🤖</div>
+        <h3>AI Layer</h3>
+        <p>Pollinations.ai text API — free, public, no authentication. Prompts are assembled dynamically at runtime from five user parameters. Conversation history is maintained in-memory for multi-turn sessions.</p>
+        <div class="arch-tags">
+          <span class="arch-tag">Pollinations.ai</span>
+          <span class="arch-tag">Prompt Engineering</span>
+          <span class="arch-tag">Stateful Conversation</span>
+          <span class="arch-tag">fetch() API</span>
+        </div>
+      </div>
+
+      <div class="arch-card">
+        <div class="arch-card-icon" style="background:#D4F7DA;">🛡️</div>
+        <h3>Security</h3>
+        <p>DOMPurify sanitises all LLM output before DOM injection, preventing XSS from adversarial prompt responses. No secrets in client code. In production, an API proxy would hold credentials server-side.</p>
+        <div class="arch-tags">
+          <span class="arch-tag">DOMPurify</span>
+          <span class="arch-tag">XSS Prevention</span>
+          <span class="arch-tag">No Client Secrets</span>
+        </div>
+      </div>
+
+      <div class="arch-card">
+        <div class="arch-card-icon" style="background:#EDD5FF;">🎨</div>
+        <h3>Visualisation</h3>
+        <p>Hand-coded inline SVG for the cost/revenue chart. No charting library dependency. Uses SVG paths, linearGradient, and feGaussianBlur filters for visual depth. IntersectionObserver drives scroll animations off the main thread.</p>
+        <div class="arch-tags">
+          <span class="arch-tag">Inline SVG</span>
+          <span class="arch-tag">CSS Gradients</span>
+          <span class="arch-tag">IntersectionObserver</span>
+          <span class="arch-tag">Claymorphism</span>
+        </div>
+      </div>
+
+      <div class="arch-card">
+        <div class="arch-card-icon" style="background:#FFF3C4;">📡</div>
+        <h3>Future: API Integrations</h3>
+        <p>Three additional APIs are ready to integrate for richer data context. See <code>configs/api-registry.json</code> and the integration guide in <code>docs/api-integrations.md</code>.</p>
+        <ul class="arch-api-list">
+          <li><strong>wttr.in</strong> — Live weather for regional deployment context</li>
+          <li><strong>Quotable.io</strong> — Engineering insight quotes for UI richness</li>
+          <li><strong>Open Library API</strong> — Book metadata for resource recommendations</li>
+        </ul>
+        <div class="arch-tags">
+          <span class="arch-tag">Optional</span>
+          <span class="arch-tag">No Auth Required</span>
+          <span class="arch-tag">REST / JSON</span>
+        </div>
+      </div>
+
+      <div class="arch-card">
+        <div class="arch-card-icon" style="background:#FFE5C4;">🔮</div>
+        <h3>Production Path</h3>
+        <p>Adding a Next.js API route as a proxy (holds API key server-side), Redis for response caching, rate-limiting per session, and streaming (SSE) for token-by-token delivery. See <code>docs/architecture.md</code> for the full upgrade path.</p>
+        <div class="arch-tags">
+          <span class="arch-tag">Next.js Proxy</span>
+          <span class="arch-tag">Redis Cache</span>
+          <span class="arch-tag">SSE Streaming</span>
+          <span class="arch-tag">Rate Limiting</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Data flow diagram -->
+    <div class="dataflow-box clay-reveal">
+      <h3 class="dataflow-title">Request → Response Flow</h3>
+      <div class="dataflow" aria-label="Data flow: User configures sliders and selects persona, JavaScript assembles system prompt, fetch POST to Pollinations API, response sanitised with DOMPurify, rendered HTML injected to DOM">
+        <div class="flow-step">
+          <div class="fs-icon">🎛️</div>
+          <div class="fs-label">User configures<br/>context + submits</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+          <div class="fs-icon">⚙️</div>
+          <div class="fs-label">JS assembles<br/>system prompt</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+          <div class="fs-icon">📡</div>
+          <div class="fs-label">fetch() POST<br/>Pollinations.ai</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+          <div class="fs-icon">🛡️</div>
+          <div class="fs-label">DOMPurify<br/>sanitises output</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+          <div class="fs-icon">💬</div>
+          <div class="fs-label">Rendered HTML<br/>injected to DOM</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ─────────────────────────────────────────────
+     FOOTER
+───────────────────────────────────────────── -->
+<footer role="contentinfo">
+  <div class="container footer-inner">
+    <div class="footer-logo-area">
+      <div class="footer-logo">⚡ ScaleIQ</div>
+      <p>AI Scaling Intelligence Platform.<br/>
+         Open source · Claymorphism design · No build step.<br/>
+         Runs locally — open <code>index.html</code> in any browser.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Sections</h4>
+      <ul>
+        <li>01 — The AI Scaling Pattern</li>
+        <li>02 — The 8 Pillars</li>
+        <li>03 — AI Advisor Engine</li>
+        <li>04 — Technical Architecture</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Project Files</h4>
+      <ul>
+        <li>README.md</li>
+        <li>docs/architecture.md</li>
+        <li>docs/api-integrations.md</li>
+        <li>SECURITY.md</li>
+        <li>CONTRIBUTING.md</li>
+        <li>tests/</li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>© 2025 ScaleIQ · MIT License · AI disclosure: see <code>CONTRIBUTING.md</code></p>
+    <div class="footer-stack-badges" aria-label="Technology stack">
+      <span class="stack-badge">HTML5</span>
+      <span class="stack-badge">CSS3</span>
+      <span class="stack-badge">Vanilla JS</span>
+      <span class="stack-badge">Pollinations.ai</span>
+      <span class="stack-badge">DOMPurify</span>
+      <span class="stack-badge">SVG</span>
+      <span class="stack-badge">IntersectionObserver</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Toast notification -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>

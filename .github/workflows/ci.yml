@@ -1,0 +1,135 @@
+# ScaleIQ — Continuous Integration
+#
+# Triggers: every push and pull request to main
+#
+# Jobs:
+#   1. unit-tests    — Jest, no network, fast (~15s)
+#   2. e2e-tests     — Playwright Chromium, no network, (~45s)
+#   3. lint          — ESLint basic rules on app.js
+#
+# Live API tests (@live) are never run in CI — they require network
+# and are non-deterministic. Run them locally with:
+#   npx playwright test --grep @live
+
+name: CI
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # ───────────────────────────────────────────
+  unit-tests:
+    name: Unit Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run unit tests with coverage
+        run: npx jest tests/unit/ --coverage --ci
+        env:
+          CI: true
+
+      - name: Upload coverage report
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: coverage-report
+          path: coverage/
+          retention-days: 7
+
+  # ───────────────────────────────────────────
+  e2e-tests:
+    name: E2E Tests (Chromium)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    needs: unit-tests  # only run if unit tests pass
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright Chromium
+        run: npx playwright install chromium --with-deps
+
+      - name: Run E2E tests (non-live suites only)
+        run: npx playwright test tests/e2e/ --grep-invert @live
+        env:
+          CI: true
+
+      - name: Upload Playwright report
+        uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 7
+
+  # ───────────────────────────────────────────
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Check for var declarations (basic lint)
+        run: |
+          if grep -rn "^\s*var " js/app.js; then
+            echo "❌ Found var declarations — use const/let instead"
+            exit 1
+          else
+            echo "✅ No var declarations found"
+          fi
+
+      - name: Check for console.log (debug artifacts)
+        run: |
+          if grep -n "console\.log(" js/app.js; then
+            echo "❌ Found console.log — remove before merging"
+            exit 1
+          else
+            echo "✅ No console.log found"
+          fi
+
+      - name: Check for hardcoded secrets patterns
+        run: |
+          if grep -rEn "(api_key|apikey|secret|password)\s*=\s*['\"][a-zA-Z0-9]" js/ css/ index.html; then
+            echo "❌ Potential hardcoded secret detected"
+            exit 1
+          else
+            echo "✅ No hardcoded secrets pattern found"
+          fi

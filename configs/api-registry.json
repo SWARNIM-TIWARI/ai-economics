@@ -1,0 +1,102 @@
+{
+  "_comment": "ScaleIQ API Registry — all external services used or planned. Update this file when adding new integrations.",
+  "_version": "1.0.0",
+
+  "current": {
+    "pollinations_ai": {
+      "name": "Pollinations.ai",
+      "purpose": "AI text generation — primary advisor engine",
+      "base_url": "https://text.pollinations.ai",
+      "auth_required": false,
+      "cost": "free",
+      "status": "active",
+      "endpoint_pattern": "GET /{url-encoded-prompt}?model=openai&seed={timestamp}",
+      "response_format": "text/plain",
+      "notes": "Public API. No rate limit documentation published. For production use, switch to a provider with an SLA.",
+      "docs": "https://pollinations.ai"
+    }
+  },
+
+  "planned": {
+    "wttr_in": {
+      "name": "wttr.in",
+      "purpose": "Live weather data for regional deployment context in the Deployment Scale pillar",
+      "base_url": "https://wttr.in",
+      "auth_required": false,
+      "cost": "free",
+      "status": "documented — not yet integrated",
+      "endpoint_pattern": "GET /{city}?format=j1",
+      "response_format": "application/json",
+      "integration_guide": "docs/api-integrations.md#1-wttrin--live-weather-data",
+      "docs": "https://wttr.in/:help"
+    },
+    "quotable_io": {
+      "name": "Quotable.io",
+      "purpose": "Engineering and business quotes to enrich pillar card content",
+      "base_url": "https://api.quotable.io",
+      "auth_required": false,
+      "cost": "free",
+      "status": "documented — not yet integrated",
+      "endpoint_pattern": "GET /random?tags={tag}",
+      "response_format": "application/json",
+      "available_tags": ["technology", "business", "success", "science"],
+      "integration_guide": "docs/api-integrations.md#2-quotableio--engineering-quotes",
+      "docs": "https://github.com/lukePeavey/quotable"
+    },
+    "open_library": {
+      "name": "Open Library API",
+      "purpose": "Technical book recommendations per pillar (Recommended Reading section)",
+      "base_url": "https://openlibrary.org",
+      "auth_required": false,
+      "cost": "free",
+      "status": "documented — not yet integrated",
+      "endpoint_pattern": "GET /subjects/{subject}.json?limit=3",
+      "response_format": "application/json",
+      "integration_guide": "docs/api-integrations.md#3-open-library-api--resource-recommendations",
+      "docs": "https://openlibrary.org/developers/api"
+    }
+  },
+
+  "production_alternatives": {
+    "anthropic": {
+      "name": "Anthropic Claude",
+      "purpose": "Production-grade AI replacement for Pollinations.ai",
+      "base_url": "https://api.anthropic.com",
+      "auth_required": true,
+      "key_location": "server-side proxy only — never client",
+      "cost": "paid",
+      "recommended_model": "claude-sonnet-4-20250514",
+      "docs": "https://docs.anthropic.com"
+    },
+    "openai": {
+      "name": "OpenAI",
+      "purpose": "Alternative paid AI provider",
+      "base_url": "https://api.openai.com",
+      "auth_required": true,
+      "key_location": "server-side proxy only — never client",
+      "cost": "paid",
+      "recommended_model": "gpt-4o-mini",
+      "docs": "https://platform.openai.com/docs"
+    },
+    "groq": {
+      "name": "Groq",
+      "purpose": "Fastest inference option; generous free tier",
+      "base_url": "https://api.groq.com",
+      "auth_required": true,
+      "key_location": "server-side proxy only — never client",
+      "cost": "free tier available",
+      "recommended_model": "llama-3.1-8b-instant",
+      "docs": "https://console.groq.com/docs"
+    },
+    "ollama": {
+      "name": "Ollama (local)",
+      "purpose": "Fully offline, no internet required, no API key",
+      "base_url": "http://localhost:11434",
+      "auth_required": false,
+      "cost": "free",
+      "install": "https://ollama.ai",
+      "setup_command": "ollama pull llama3.2",
+      "notes": "Ideal for offline development and privacy-sensitive use cases"
+    }
+  }
+}

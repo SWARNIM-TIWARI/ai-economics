@@ -1,0 +1,48 @@
+{
+  "name": "scaleiq",
+  "version": "1.0.0",
+  "description": "AI Scaling Intelligence Platform — interactive visualiser and expert advisory tool",
+  "private": true,
+  "homepage": ".",
+  "scripts": {
+    "serve": "bash scripts/serve.sh",
+    "test": "jest tests/unit/ --coverage",
+    "test:unit": "jest tests/unit/",
+    "test:e2e": "playwright test tests/e2e/",
+    "test:e2e:install": "playwright install chromium",
+    "lint": "eslint js/app.js --no-eslintrc --rule '{\"no-var\": \"error\", \"prefer-const\": \"warn\"}'",
+    "audit": "npx audit-ci --moderate"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.44.0",
+    "jest": "^29.7.0",
+    "jest-environment-jsdom": "^29.7.0"
+  },
+  "jest": {
+    "testEnvironment": "jsdom",
+    "testMatch": [
+      "**/tests/unit/**/*.test.js"
+    ],
+    "collectCoverageFrom": [
+      "js/**/*.js"
+    ],
+    "coverageThreshold": {
+      "global": {
+        "functions": 70,
+        "lines": 70
+      }
+    }
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "ai",
+    "scaling",
+    "infrastructure",
+    "economics",
+    "claymorphism",
+    "portfolio"
+  ],
+  "license": "MIT"
+}

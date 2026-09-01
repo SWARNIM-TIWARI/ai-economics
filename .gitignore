@@ -1,0 +1,46 @@
+# Environment variables — NEVER commit these
+.env
+.env.local
+.env.production
+.env.staging
+
+# Node.js (if you add a backend or test runner)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Test coverage reports
+coverage/
+.nyc_output/
+
+# Playwright test artefacts
+test-results/
+playwright-report/
+playwright/.cache/
+
+# OS artefacts
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+desktop.ini
+
+# Editor artefacts
+.vscode/settings.json
+.idea/
+*.swp
+*.swo
+*~
+
+# Build output (not applicable now, but ready for when you add a build step)
+dist/
+build/
+.next/
+out/
+
+# Logs
+*.log
+logs/
