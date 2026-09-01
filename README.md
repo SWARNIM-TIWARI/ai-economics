@@ -27,7 +27,7 @@ Revenue          ↗ scales super-linearly with user growth
 | Feature | Description |
 |---|---|
 | **AI Advisor Engine** | 5 expert personas × 8 business pillars × parameterised context |
-| **Conversation Memory** | Full multi turn session history. follow-ups work naturally |
+| **Conversation Memory** | Full multi turn session history. follow ups work naturally |
 | **SVG Visualisation** | Hand coded cost/revenue crossover chart. Zero dependencies |
 | **Dynamic Prompt Assembly** | System prompt built at runtime from user configured parameters |
 | **XSS Prevention** | All LLM output sanitised via DOMPurify before DOM injection |
@@ -41,10 +41,10 @@ Revenue          ↗ scales super-linearly with user growth
 | Layer | Technology | Rationale |
 |---|---|---|
 | Frontend | Vanilla HTML5 / CSS3 / ES2020 | No build step; maximum portability |
-| AI Provider | Pollinations.ai (free) | No API key; publicly available |
+| AI Provider | Pollinations.ai (free) | No API key. Publicly available |
 | Security | DOMPurify 3.1.5 | XSS prevention on LLM output |
 | Fonts | Google Fonts CDN | Fredoka One · Nunito · Space Grotesk |
-| Visualisation | Inline SVG | Zero dependency; hardware accelerated |
+| Visualisation | Inline SVG | Zero dependency. Hardware accelerated |
 
 ---
 
@@ -95,7 +95,7 @@ scaleiq/
 **No installation required.** Open `index.html` directly:
 
 ```bash
-# Option 1 — just open the file
+# Option 1 = just open the file
 open index.html   # macOS
 start index.html  # Windows
 xdg-open index.html  # Linux
@@ -104,15 +104,15 @@ xdg-open index.html  # Linux
 For CORS-safe local development (needed if you extend the project with additional fetch() calls to local files):
 
 ```bash
-# Option 2 — Python built-in server
+# Option 2 = Python built-in server
 python3 -m http.server 3000
 # Open: http://localhost:3000
 
-# Option 3 — Node.js serve
+# Option 3 = Node.js serve
 npx serve .
 # Open: http://localhost:3000
 
-# Option 4 — VS Code Live Server extension
+# Option 4 = VS Code Live Server extension
 # Right-click index.html → Open with Live Server
 ```
 
@@ -122,9 +122,9 @@ npx serve .
 
 ## Environment Variables
 
-ScaleIQ requires no environment variables in its default configuration — Pollinations.ai needs no API key.
+ScaleIQ requires no environment variables in its default configuration Pollinations.ai needs no API key.
 
-For production deployments with a server-side proxy:
+For production deployments with a server side proxy:
 
 ```bash
 # Copy the template
@@ -206,11 +206,11 @@ See [tests/README.md](tests/README.md) for full instructions.
 
 | Limitation | Impact | Production Fix |
 |---|---|---|
-| No server-side API proxy | API calls visible in DevTools; no key security needed for Pollinations.ai but matters for paid providers | Next.js API route or Express proxy |
-| In-memory conversation history | Lost on page refresh | localStorage or server-side session |
-| No response streaming | 2–5s wait for full response | Anthropic/OpenAI SSE streaming |
+| No server side API proxy | API calls visible in DevTools. No key security needed for Pollinations.ai but matters for paid providers | Next.js API route or Express proxy |
+| In-memory conversation history | Lost on page refresh | localStorage or server side session |
+| No response streaming | 2-5s wait for full response | Anthropic/OpenAI SSE streaming |
 | Custom Markdown renderer | Breaks on nested lists, tables | Replace with marked.js |
-| No rate limiting | Theoretical abuse by repeat clicks | Server-side rate limiter (express-rate-limit) |
+| No rate limiting | Theoretical abuse by repeat clicks | Server side rate limiter (express rate limit) |
 
 ---
 
@@ -220,7 +220,7 @@ See [tests/README.md](tests/README.md) for full instructions.
 2. **Add Redis response caching**  cache identical query hashes for 24h; reduces API costs 40–60%
 3. **Add SSE streaming**  token by token delivery eliminates perceived latency
 4. **Replace Markdown renderer**  marked.js + DOMPurify for CommonMark compliance
-5. **Add authentication**  Clerk or Auth0; per-user session quotas
+5. **Add authentication**  Clerk or Auth0; per user session quotas
 
 Full roadmap: **[docs/architecture.md](docs/architecture.md)**
 
