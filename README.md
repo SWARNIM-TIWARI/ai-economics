@@ -1,8 +1,6 @@
-# ScaleIQ — AI Scaling Intelligence Platform
+# ScaleIQ: AI Scaling Intelligence Platform
 
 > An interactive visualiser and AI advisory tool for the most important economic pattern in modern technology: AI infrastructure costs collapsing while revenue scales super linearly.
-
-![ScaleIQ Screenshot](docs/assets/screenshot-placeholder.png)
 
 ---
 
